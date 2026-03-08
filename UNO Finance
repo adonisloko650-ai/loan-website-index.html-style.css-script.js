@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plateforme de prêt en ligne</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6fb;
+}
+
+header{
+background:#1f3c88;
+color:white;
+padding:20px;
+text-align:center;
+position:relative;
+}
+
+.lang{
+position:absolute;
+top:20px;
+right:20px;
+}
+
+nav{
+background:#162a5c;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+padding:60px;
+text-align:center;
+background:white;
+}
+
+.btn{
+background:#1f3c88;
+color:white;
+padding:15px 25px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+.section{
+padding:40px;
+}
+
+.form-box{
+max-width:600px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#1f3c88;
+color:white;
+padding:12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+width:100%;
+font-size:16px;
+}
+
+footer{
+background:#162a5c;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+
+<script>
+
+function simulateLoan(){
+
+let amount = document.getElementById("amount").value;
+let months = document.getElementById("months").value;
+let currency = document.getElementById("currency").value;
+
+if(amount=="" || months==""){
+alert("Veuillez remplir les champs");
+return;
+}
+
+let interest = 0.08;
+
+let total = amount * (1 + interest);
+let monthly = total / months;
+
+document.getElementById("result").innerHTML =
+"Paiement mensuel estimé : " + monthly.toFixed(2) + " " + currency;
+
+}
+
+function changeLanguage(lang){
+
+if(lang=="en"){
+document.getElementById("title").innerHTML="Online Loan Platform";
+}
+
+if(lang=="fr"){
+document.getElementById("title").innerHTML="Plateforme de prêt en ligne";
+}
+
+if(lang=="es"){
+document.getElementById("title").innerHTML="Plataforma de préstamos en línea";
+}
+
+if(lang=="pt"){
+document.getElementById("title").innerHTML="Plataforma de empréstimo online";
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1 id="title">Plateforme de prêt en ligne</h1>
+
+<div class="lang">
+
+<select onchange="changeLanguage(this.value)">
+<option value="fr">Français</option>
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="pt">Português</option>
+</select>
+
+</div>
+
+</header>
+
+<nav>
+
+<a href="#simulateur">Simulateur</a>
+<a href="#demande">Demande</a>
+
+</nav>
+
+<section class="hero">
+
+<h2>Obtenez un prêt rapidement</h2>
+<p>Remplissez votre demande en quelques minutes</p>
+
+<button class="btn" onclick="location.href='#demande'">
+Demander un prêt
+</button>
+
+</section>
+
+<section id="simulateur" class="section">
+
+<h2>Simulateur de prêt</h2>
+
+<div class="form-box">
+
+<label>Montant</label>
+<input type="number" id="amount">
+
+<label>Devise</label>
+<select id="currency">
+<option>EUR</option>
+<option>USD</option>
+<option>MXN</option>
+<option>COP</option>
+<option>HNL</option>
+<option>BRL</option>
+</select>
+
+<label>Durée (mois)</label>
+<input type="number" id="months">
+
+<button onclick="simulateLoan()">Calculer</button>
+
+<p id="result"></p>
+
+</div>
+
+</section>
+
+<section id="demande" class="section">
+
+<h2>Demande de prêt</h2>
+
+<div class="form-box">
+
+<form>
+
+<label>Nom complet</label>
+<input type="text" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>Téléphone</label>
+<input type="tel">
+
+<label>Pays</label>
+<input type="text">
+
+<label>Profession</label>
+<input type="text">
+
+<label>Salaire mensuel</label>
+<input type="number">
+
+<label>Montant du prêt</label>
+<input type="number">
+
+<label>Devise</label>
+<select>
+<option>EUR</option>
+<option>USD</option>
+<option>MXN</option>
+<option>COP</option>
+<option>HNL</option>
+<option>BRL</option>
+</select>
+
+<label>Durée</label>
+<select>
+<option>3 mois</option>
+<option>6 mois</option>
+<option>12 mois</option>
+<option>24 mois</option>
+</select>
+
+<button type="submit">Envoyer la demande</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Plateforme de prêt en ligne</p>
+
+</footer>
+
+</body>
+</html>
